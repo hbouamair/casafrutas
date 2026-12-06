@@ -622,6 +622,7 @@ img {
 .shell--about {
   --logo-left: 64px;
   --logo-width: 148px;
+  --banner-left: calc(var(--logo-left) + var(--logo-width) + 32px);
 }
 
 .shell--about .site-header.is-classic .logo-block {
@@ -640,7 +641,7 @@ img {
 
 .about-banner {
   height: 124px;
-  margin: 8px 0 0 244px;
+  margin: 8px 40px 0 var(--banner-left);
   overflow: hidden;
   background: #6d9a45;
 }
@@ -654,7 +655,7 @@ img {
 }
 
 .about-page h1 {
-  margin: 28px 0 22px;
+  margin: 28px 40px 22px var(--banner-left);
   color: #3a9b34;
   font-family: "LondonMM", var(--font-jost), "Segoe UI", sans-serif;
   font-size: clamp(2rem, 4vw, 3.15rem);
@@ -665,11 +666,11 @@ img {
 
 .about-layout {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1040px);
+  grid-template-columns: var(--banner-left) minmax(0, 1fr);
   justify-content: start;
   align-items: start;
-  gap: 128px;
-  padding: 0 40px 12px 22px;
+  gap: 0;
+  padding: 0 40px 12px 0;
 }
 
 .about-side {
@@ -678,7 +679,7 @@ img {
   align-items: stretch;
   height: max-content;
   gap: 16px;
-  padding: 0;
+  padding: 0 0 0 22px;
   border: 0;
 }
 
@@ -734,13 +735,18 @@ img {
   object-fit: cover;
 }
 
+.about-copy,
+.services-story > div {
+  width: min(680px, 100%);
+}
+
 .about-copy p {
   margin: 0 0 8px;
   font-family: var(--font-jost), "Segoe UI", sans-serif;
   font-size: 15.5px;
   line-height: 1.4;
   color: #4a4a4a;
-  text-align: justify;
+  text-align: left;
 }
 
 .about-copy strong {
@@ -786,6 +792,10 @@ img {
   grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
   gap: 112px;
   align-items: start;
+}
+
+.about-story.products-story > img {
+  width: 100%;
 }
 
 .about-story.products-story > .products-cycle {
@@ -2832,7 +2842,7 @@ img {
 
   .about-banner {
     height: 88px;
-    margin: 6px 0 0 112px;
+    margin: 6px 16px 0 var(--banner-left);
   }
 
   .about-banner img {
