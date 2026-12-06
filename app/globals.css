@@ -1805,7 +1805,7 @@ img {
 }
 
 .trust.trust--home img {
-  width: min(920px, 88%);
+  width: min(760px, 80%);
   height: auto;
 }
 
