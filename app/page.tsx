@@ -1,3 +1,4 @@
+import { HeroVideo } from "@/components/HeroVideo";
 import { SiteShell } from "@/components/SiteShell";
 
 export default function HomePage() {
@@ -5,11 +6,7 @@ export default function HomePage() {
     <SiteShell classic>
       <main id="main">
         <section className="welcome" aria-label="Welcome to Casa Frutas">
-          <img
-            className="welcome-photo"
-            src="/images/hero-farm-1.jpg"
-            alt="Crop rows running to the horizon under a clear sky"
-          />
+          <HeroVideo />
           <h1 className="welcome-lockup">
             <img
               src="/images/brand/logo-welcome.png"

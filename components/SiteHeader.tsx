@@ -10,9 +10,11 @@ import { NAV } from "@/lib/site";
 export function SiteHeader({
   overlay = false,
   classic = false,
+  showNav = true,
 }: {
   overlay?: boolean;
   classic?: boolean;
+  showNav?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -60,7 +62,7 @@ export function SiteHeader({
       <header className={headerClass}>
         <div className="dock">
           <Logo purple={classic} />
-          <nav className="dock-nav" aria-label="Primary">
+          {showNav ? <nav className="dock-nav" aria-label="Primary">
             {links.map((item, index) => (
               <span className="nav-slot" key={item.href}>
                 {classic && index > 0 ? (
@@ -77,8 +79,8 @@ export function SiteHeader({
                 </Link>
               </span>
             ))}
-          </nav>
-          <div className="header-actions">
+          </nav> : null}
+          {showNav ? <div className="header-actions">
             {classic ? (
               <div className="header-social">
                 <SocialIcons />
@@ -103,10 +105,10 @@ export function SiteHeader({
               </span>
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             </button>
-          </div>
+          </div> : null}
         </div>
       </header>
-      <nav
+      {showNav ? <nav
         id="mobile-nav"
         className={open ? "mobile-nav is-open" : "mobile-nav"}
         aria-label="Mobile"
@@ -126,7 +128,7 @@ export function SiteHeader({
         <Link className="mobile-nav__cta" href="/contact">
           Enquire
         </Link>
-      </nav>
+      </nav> : null}
     </>
   );
 }

@@ -5,16 +5,26 @@ export function SiteShell({
   children,
   overlay = false,
   classic = false,
+  about = false,
 }: {
   children: React.ReactNode;
   overlay?: boolean;
   classic?: boolean;
+  about?: boolean;
 }) {
+  const shell = [
+    "flex min-h-screen flex-col",
+    classic ? "shell shell--classic" : "",
+    about ? "shell--about" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={classic ? "shell shell--classic flex min-h-screen flex-col" : "flex min-h-screen flex-col"}>
-      <SiteHeader overlay={overlay} classic={classic} />
+    <div className={shell}>
+      <SiteHeader overlay={overlay} classic={classic} showNav={!about} />
       {children}
-      <SiteFooter />
+      {about ? null : <SiteFooter />}
     </div>
   );
 }

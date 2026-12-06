@@ -1,28 +1,41 @@
 import type { Metadata } from "next";
-import { GalleryGrid } from "@/components/GalleryGrid";
-import { PageMast } from "@/components/PageMast";
+import { ClassicEnd, ClassicSide } from "@/components/ClassicInner";
+import { GalleryFrame } from "@/components/GalleryFrame";
 import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = { title: "Gallery" };
 
 export default function GalleryPage() {
   return (
-    <SiteShell classic>
-      <main id="main">
-        <PageMast
-          title="The floor."
-          lede="Source, pack, and the people who move it. Open any frame."
-          image="/images/gallery/casa-warehouse.jpg"
-          imageAlt="CASA boxes stacked in the warehouse"
-        />
+    <SiteShell classic about>
+      <main id="main" className="about-page">
+        <div className="about-banner">
+          <img
+            src="/images/brand/services-banner.jpg"
+            alt="Casa Frutas in the field, on the road, and in the warehouse"
+          />
+        </div>
 
-        <section className="manifesto" aria-label="Gallery note">
-          <p>Frames from the greenhouse, the packhouse and the market floor.</p>
-        </section>
+        <h1>Our Gallery</h1>
 
-        <section className="gallery-floor">
-          <GalleryGrid />
-        </section>
+        <div className="about-layout">
+          <ClassicSide current="/gallery" />
+
+          <article className="about-story gallery-intro">
+            <div className="gallery-card">
+              <h2>Explore Our Gallery</h2>
+              <p>
+                Take a look behind the scenes at Casa Frutas. Our gallery
+                showcases the quality of our fresh produce, our trusted growers,
+                modern logistics, and the dedicated team that works every day to
+                deliver premium fruit and vegetables to customers across the UK.
+              </p>
+            </div>
+            <GalleryFrame />
+          </article>
+        </div>
+
+        <ClassicEnd />
       </main>
     </SiteShell>
   );

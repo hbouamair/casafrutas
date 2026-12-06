@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function ContactForm() {
+export function ContactForm({ classic = false }: { classic?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
@@ -42,26 +42,48 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form className={classic ? "contact-form" : undefined} onSubmit={onSubmit} noValidate>
       <div className="field">
-        <label htmlFor="name">Name</label>
-        <input id="name" name="name" required autoComplete="name" />
+        <label htmlFor="name">Name:</label>
+        <input
+          id="name"
+          name="name"
+          required
+          autoComplete="name"
+          placeholder={classic ? "Enter Name" : undefined}
+        />
       </div>
       <div className="field">
-        <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required autoComplete="email" />
+        <label htmlFor="email">Email:</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder={classic ? "Enter Email" : undefined}
+        />
       </div>
       <div className="field">
-        <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" required />
+        <label htmlFor="message">Message:</label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          placeholder={classic ? "Enter Your Message" : undefined}
+        />
       </div>
       {status === "error" ? (
         <p role="alert" className="mb-4 text-sm">
           {error}
         </p>
       ) : null}
-      <button className="btn" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message"}
+      <button
+        className={classic ? "contact-form__submit" : "btn"}
+        type="submit"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : classic ? "Submit" : "Send message"}
       </button>
     </form>
   );

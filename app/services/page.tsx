@@ -1,65 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageMast } from "@/components/PageMast";
+import { ClassicEnd, ClassicSide } from "@/components/ClassicInner";
 import { SiteShell } from "@/components/SiteShell";
-import { SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Services" };
 
+const SECTIONS = [
+  {
+    title: "Quality You Can Trust",
+    text: "At Casa Frutas, quality is at the heart of everything we do. We work closely with trusted growers and suppliers to ensure every product meets the highest standards before it reaches our customers.",
+  },
+  {
+    title: "Reliable Supply Chain",
+    text: "From sourcing to delivery, we provide a dependable and efficient service. By working with long-term partners and carefully managing every stage of the supply chain, we ensure consistent quality and reliable availability throughout the season.",
+  },
+  {
+    title: "Fast & Flexible Logistics",
+    text: "Our experienced logistics team works with trusted transport partners to deliver fresh produce quickly and efficiently across the UK. We pride ourselves on reliable deliveries, flexibility, and outstanding customer service.",
+  },
+  {
+    title: "Long-Term Partnerships",
+    text: "We believe in building lasting relationships based on trust, transparency, and mutual success. Whether you're a grower or a customer, we are committed to providing a professional and dependable service tailored to your needs.",
+  },
+];
+
 export default function ServicesPage() {
   return (
-    <SiteShell classic>
-      <main id="main">
-        <PageMast
-          title="Grow. Grade. Move."
-          lede="From the greenhouse to New Spitalfields, the work is the same every day: grow, grade, pack, and keep the programme moving."
-          image="/images/gallery/casa-warehouse.jpg"
-          imageAlt="CASA boxes being checked in the warehouse"
-        >
-          <div className="crop-mast__jumps">
-            {SERVICES.map((item) => (
-              <a key={item.slug} href={`#${item.slug}`}>
-                {item.title}
-              </a>
-            ))}
-          </div>
-        </PageMast>
+    <SiteShell classic about>
+      <main id="main" className="about-page">
+        <div className="about-banner">
+          <img
+            src="/images/brand/services-banner.jpg"
+            alt="Casa Frutas in the field, on the road, and in the warehouse"
+          />
+        </div>
 
-        <section className="manifesto" aria-label="How we work">
-          <p>
-            A greenhouse and outdoor network, graded to specification, moved to
-            Allen House and onwards across the UK.
-          </p>
-        </section>
+        <h1>Our Services</h1>
 
-        <section className="folio folio--page">
-          {SERVICES.map((item, index) => (
-            <article
-              key={item.slug}
-              id={item.slug}
-              className={index % 2 === 1 ? "folio-row folio-row--flip" : "folio-row"}
-            >
-              <figure>
-                <img src={item.image} alt="" />
-              </figure>
-              <div className="folio-copy">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+        <div className="about-layout">
+          <ClassicSide current="/services" />
+
+          <article className="about-story services-story">
+            <img
+              src="/images/gallery/services-collage.jpg"
+              alt="CASA teams checking tomatoes in the greenhouse and packing boxes"
+            />
+            <div>
+              <div className="services-copy">
+                {SECTIONS.map((section) => (
+                  <section key={section.title}>
+                    <h2>{section.title}</h2>
+                    <p>{section.text}</p>
+                  </section>
+                ))}
               </div>
-            </article>
-          ))}
-        </section>
+              <img
+                className="services-certs"
+                src="/images/brand/certificates-row.png"
+                alt="GLOBALG.A.P., GLOBALG.A.P. GRASP, ICS, Sedex and BRCGS Food Safety"
+              />
+            </div>
+          </article>
+        </div>
 
-        <section className="crop-close">
-          <h2 className="section-title">Plan a programme.</h2>
-          <p className="lede">
-            Wholesale, retail and foodservice — packed to spec, all year from New
-            Spitalfields.
-          </p>
-          <Link className="btn" href="/contact">
-            Talk to the house
-          </Link>
-        </section>
+        <ClassicEnd />
       </main>
     </SiteShell>
   );
