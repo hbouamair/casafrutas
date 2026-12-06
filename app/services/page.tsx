@@ -13,8 +13,8 @@ export default function ServicesPage() {
         <PageMast
           title="Grow. Grade. Move."
           lede="From the greenhouse to New Spitalfields, the work is the same every day: grow, grade, pack, and keep the programme moving."
-          image="/images/stock/packing.jpg"
-          imageAlt="Produce being packed for wholesale"
+          image="/images/gallery/casa-warehouse.jpg"
+          imageAlt="CASA boxes being checked in the warehouse"
         >
           <div className="crop-mast__jumps">
             {SERVICES.map((item) => (

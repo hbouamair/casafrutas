@@ -415,7 +415,7 @@ img {
   max-width: none;
   height: var(--classic-bar);
   margin: 0;
-  padding: 0 28px 0 144px;
+  padding: 0 28px;
   border: 0;
   border-radius: 0;
   background: #fff;
@@ -430,26 +430,35 @@ img {
 
 .site-header.is-classic .logo-block {
   position: absolute;
-  left: 0;
+  left: calc(var(--classic-bar) * 1.15);
   top: 0;
   z-index: 2;
-  width: 120px;
-  height: 124px;
+  width: calc(var(--classic-bar) * 1.4);
+  height: calc(var(--classic-bar) * 1.46);
   padding: 0;
-  background: #5a10bb;
+  background: transparent;
 }
 
 .site-header.is-classic .logo-block img,
 .site-header.is-classic.is-scrolled .logo-block img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 46%;
+  object-fit: fill;
+  object-position: left top;
   filter: none;
+  background: transparent;
 }
 
 .site-header.is-classic .dock-nav {
+  position: absolute;
+  left: 50%;
+  flex: none;
   gap: 0;
+  transform: translateX(-50%);
+}
+
+.site-header.is-classic .header-actions {
+  margin-left: auto;
 }
 
 .site-header.is-classic .nav-slot {
@@ -460,8 +469,9 @@ img {
 .site-header.is-classic .nav-pipe {
   padding: 0 14px;
   color: #2c2622;
+  font-family: var(--font-jost), "Segoe UI", sans-serif;
   font-weight: 400;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .site-header.is-classic .nav-item,
@@ -471,8 +481,9 @@ img {
   border-radius: 0;
   background: none;
   color: #2c2622;
-  font-size: 15.5px;
-  font-weight: 500;
+  font-family: var(--font-jost), "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -521,10 +532,11 @@ img {
   min-height: 34px;
   padding: 0 16px;
   border-radius: 999px;
-  background: var(--violet);
+  background: #5a10bb;
   color: #fff;
-  font-size: 13px;
-  font-weight: 650;
+  font-family: var(--font-jost), "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .site-header.is-classic .header-login:hover,
@@ -556,13 +568,13 @@ img {
   content: "";
   position: absolute;
   left: 50%;
-  top: 42%;
+  top: 46%;
   z-index: 1;
-  width: min(980px, 86vw);
-  height: 460px;
+  width: min(920px, 80vw);
+  height: 440px;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgb(16 36 62 / 0.34), transparent 70%);
+  background: radial-gradient(ellipse at center, rgb(12 22 36 / 0.32), transparent 70%);
 }
 
 .welcome-lockup {
@@ -585,8 +597,8 @@ img {
 .welcome-scroll {
   position: absolute;
   left: 50%;
-  bottom: 78px;
-  z-index: 2;
+  bottom: calc(6.2vw + 16px);
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 46px;
@@ -611,8 +623,9 @@ img {
   bottom: -1px;
   z-index: 2;
   width: 100%;
-  height: 64px;
+  height: auto;
   display: block;
+  pointer-events: none;
 }
 
 .trust--home {
@@ -1523,8 +1536,8 @@ img {
   inset: 0;
   background:
     linear-gradient(to bottom, rgb(18 14 16 / 0.36), transparent 26%),
-    linear-gradient(105deg, rgb(18 14 16 / 0.58) 0%, rgb(18 14 16 / 0.14) 48%, rgb(42 17 72 / 0.24) 100%),
-    linear-gradient(to top, rgb(18 14 16 / 0.76), transparent 48%);
+    linear-gradient(105deg, rgb(18 14 16 / 0.62) 0%, rgb(18 14 16 / 0.22) 46%, rgb(42 17 72 / 0.28) 100%),
+    linear-gradient(to top, rgb(18 14 16 / 0.82), transparent 52%);
 }
 
 .crop-mast__copy {
@@ -1532,6 +1545,12 @@ img {
   z-index: 1;
   width: 100%;
   padding: 0 6vw max(7vh, env(safe-area-inset-bottom) + 28px);
+}
+
+.crop-mast h1,
+.crop-mast__copy > p,
+.crop-mast__jumps a {
+  text-shadow: 0 2px 16px rgb(12 10 8 / 0.55);
 }
 
 .crop-mast h1 {
@@ -2241,10 +2260,6 @@ img {
 }
 
 @media (max-width: 1280px) {
-  .site-header.is-classic .header-social {
-    display: none;
-  }
-
   .site-header.is-classic .nav-pipe {
     padding: 0 9px;
   }
@@ -2321,8 +2336,16 @@ img {
   }
 
   .site-header.is-classic .logo-block {
+    left: 0;
     width: 88px;
     height: 92px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .site-header.is-classic .dock-nav {
+    position: static;
+    transform: none;
   }
 
   .site-header.is-classic .header-social {
@@ -2342,8 +2365,8 @@ img {
     top: 46%;
   }
 
-  .welcome-tear {
-    height: 42px;
+  .welcome-scroll {
+    bottom: 72px;
   }
 
   .crates {

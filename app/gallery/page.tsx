@@ -12,8 +12,8 @@ export default function GalleryPage() {
         <PageMast
           title="The floor."
           lede="Source, pack, and the people who move it. Open any frame."
-          image="/images/gallery/farm.jpeg"
-          imageAlt="Harvest in the field"
+          image="/images/gallery/casa-warehouse.jpg"
+          imageAlt="CASA boxes stacked in the warehouse"
         />
 
         <section className="manifesto" aria-label="Gallery note">

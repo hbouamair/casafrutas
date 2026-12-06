@@ -111,6 +111,8 @@ export const SERVICES = [
 ];
 
 export const GALLERY_IMAGES = [
+  { src: "/images/gallery/casa-boxes.jpg", alt: "CASA tomato boxes" },
+  { src: "/images/gallery/casa-warehouse.jpg", alt: "Checking CASA boxes in the warehouse" },
   { src: "/images/banners/untitled-33.jpg", alt: "Crate of tomatoes" },
   { src: "/images/gallery/instagram.jpg", alt: "CASA packed onions" },
   { src: "/images/gallery/apples.jpg", alt: "Apples" },

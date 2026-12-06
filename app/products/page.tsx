@@ -21,7 +21,7 @@ const CROP_RAIL = [
 ];
 
 const PRODUCT_IMAGES: Record<string, string> = {
-  tomatoes: "/images/banners/untitled-33.jpg",
+  tomatoes: "/images/gallery/casa-boxes.jpg",
 };
 
 export default function ProductsPage() {
@@ -31,8 +31,8 @@ export default function ProductsPage() {
         <PageMast
           title="The crop."
           lede="Tomatoes at the centre, with peppers, courgettes, onions and a rotating seasonal offer for wholesale, retail and foodservice."
-          image="/images/banners/untitled-22.jpg"
-          imageAlt="Tomato greenhouse production"
+          image="/images/gallery/casa-boxes.jpg"
+          imageAlt="CASA tomato boxes stacked for packing"
         >
           <div className="crop-mast__jumps">
             {CROPS.map((item) => (
