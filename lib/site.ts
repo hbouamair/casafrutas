@@ -9,9 +9,9 @@ export const COMPANY = {
   addressLines: [
     "Office 3, Allen House New Spitalfields Market,",
     "23 Sherrin Rd,",
-    "London E10 5SP",
+    "London E10 5SQ",
   ],
-  mapQuery: "Allen House, New Spitalfields Market, 23 Sherrin Rd, London E10 5SP",
+  mapQuery: "Allen House, New Spitalfields Market, 23 Sherrin Rd, London E10 5SQ",
 };
 
 export const NAV = [

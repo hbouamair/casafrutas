@@ -22,6 +22,14 @@
   --font-display: var(--font-fraunces), "Georgia", serif;
 }
 
+@font-face {
+  font-family: "LondonMM";
+  src: url("/fonts/LondonMM.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -631,7 +639,7 @@ img {
 }
 
 .about-banner {
-  height: 156px;
+  height: 124px;
   margin: 8px 0 0 244px;
   overflow: hidden;
   background: #6d9a45;
@@ -640,7 +648,7 @@ img {
 .about-banner img {
   display: block;
   width: 100%;
-  height: 156px;
+  height: 124px;
   object-fit: cover;
   object-position: center 45%;
 }
@@ -648,20 +656,20 @@ img {
 .about-page h1 {
   margin: 28px 0 22px;
   color: #3a9b34;
-  font-family: var(--font-jost), "Segoe UI", sans-serif;
+  font-family: "LondonMM", var(--font-jost), "Segoe UI", sans-serif;
   font-size: clamp(2rem, 4vw, 3.15rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.02em;
   text-align: center;
 }
 
 .about-layout {
   display: grid;
-  grid-template-columns: 168px minmax(0, 860px);
-  justify-content: center;
+  grid-template-columns: 148px minmax(0, 1040px);
+  justify-content: start;
   align-items: start;
-  gap: 36px;
-  padding: 0 5vw 12px;
+  gap: 128px;
+  padding: 0 40px 12px 22px;
 }
 
 .about-side {
@@ -732,6 +740,7 @@ img {
   font-size: 15.5px;
   line-height: 1.4;
   color: #4a4a4a;
+  text-align: justify;
 }
 
 .about-copy strong {
@@ -748,7 +757,7 @@ img {
 .services-copy h2 {
   margin: 12px 0 1px;
   color: #6d28d0;
-  font-family: var(--font-jost), "Segoe UI", sans-serif;
+  font-family: "LondonMM", var(--font-jost), "Segoe UI", sans-serif;
   font-size: 16.5px;
   font-weight: 600;
   line-height: 1.3;
@@ -773,22 +782,22 @@ img {
   margin: 26px auto 4px;
 }
 
-.products-story {
-  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
+.about-story.products-story {
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 112px;
+  align-items: start;
 }
 
-.products-cycle {
+.about-story.products-story > .products-cycle {
   display: block;
-  width: min(560px, 100%);
+  width: min(500px, 100%);
   height: auto;
-  margin-left: auto;
+  margin: 0;
 }
 
 .contact-board {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(210px, 0.9fr) 88px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) 88px;
   gap: 12px 16px;
   align-items: start;
   background: #e6e6e6;
@@ -896,7 +905,7 @@ img {
 .gallery-card h2 {
   margin: 0 0 10px;
   color: #fff;
-  font-family: var(--font-jost), "Segoe UI", sans-serif;
+  font-family: "LondonMM", var(--font-jost), "Segoe UI", sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.25;
@@ -959,20 +968,10 @@ img {
 }
 
 .about-crops {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 22px;
-  margin: 8px 0 0;
-  padding: 18px 5vw 56px;
-  list-style: none;
-}
-
-.about-crops img {
-  width: 108px;
-  height: 108px;
-  border-radius: 50%;
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 0;
 }
 
 .about-end {
@@ -1802,6 +1801,11 @@ img {
 
 .trust img {
   width: min(1120px, 100%);
+  height: auto;
+}
+
+.trust.trust--home img {
+  width: min(920px, 88%);
   height: auto;
 }
 
@@ -2827,39 +2831,34 @@ img {
   }
 
   .about-banner {
-    height: 104px;
+    height: 88px;
     margin: 6px 0 0 112px;
   }
 
   .about-banner img {
-    height: 104px;
+    height: 88px;
   }
 
-  .contact-board {
+  .about-page .contact-board {
     grid-template-columns: 1fr;
   }
 
-  .contact-board iframe {
+  .about-page .contact-board iframe {
     height: 220px;
   }
 
-  .contact-details {
+  .about-page .contact-details {
     grid-column: auto;
     text-align: left;
   }
 
-  .contact-stamp {
+  .about-page .contact-stamp {
     justify-self: start;
   }
 
   .about-end .social-btn {
     width: 26px;
     height: 26px;
-  }
-
-  .about-crops img {
-    width: 72px;
-    height: 72px;
   }
 
   .about-side {
@@ -3361,6 +3360,111 @@ img {
 
   .stat-label {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* classic inner pages */
+  .about-page h1 {
+    margin: 16px 16px 12px;
+    font-size: 1.7rem;
+  }
+
+  .about-layout {
+    gap: 28px;
+    padding: 0 16px 24px;
+  }
+
+  .about-side a {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .about-story,
+  .services-story,
+  .products-story,
+  .gallery-intro {
+    gap: 16px;
+  }
+
+  .about-banner {
+    height: 72px;
+    margin-left: calc(var(--logo-left) + var(--logo-width) + 10px);
+  }
+
+  .about-banner img {
+    height: 72px;
+  }
+
+  .products-cycle,
+  .services-certs {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .gallery-card {
+    padding: 18px 14px 36px;
+  }
+
+  .gallery-card h2 {
+    font-size: 16px;
+  }
+
+  .gallery-card p,
+  .services-copy p,
+  .about-copy p {
+    font-size: 14px;
+  }
+
+  .about-crops {
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+  }
+
+  .about-page .contact-board {
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+  }
+
+  .about-page .contact-board iframe,
+  .about-page .contact-form {
+    grid-column: 1 / -1;
+  }
+
+  .about-page .contact-board iframe {
+    height: 190px;
+  }
+
+  .about-page .contact-form .field input,
+  .about-page .contact-form .field textarea {
+    width: 100%;
+  }
+
+  .about-page .contact-details {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  .about-page .contact-stamp {
+    grid-column: 2;
+    width: 68px;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .about-end__social {
+    right: 8px;
+    bottom: 8%;
+  }
+
+  .about-end .social-row {
+    gap: 5px;
+  }
+
+  .about-end .social-btn {
+    width: 24px;
+    height: 24px;
   }
 }
 

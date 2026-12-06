@@ -29,6 +29,7 @@ export default function ProductsPage() {
               className="products-cycle"
               src="/images/brand/products-cycle.jpg"
               alt="Seasonal calendar for tomatoes, onions, peppers, citrus and melon"
+              style={{ width: "min(500px, 100%)", maxWidth: "500px" }}
             />
           </article>
         </div>

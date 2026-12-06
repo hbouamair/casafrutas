@@ -35,7 +35,7 @@ export default function HomePage() {
 
         <section className="trust trust--home" id="certificates">
           <img
-            src="/images/brand/certificates-row.png"
+            src="/images/brand/certificates-home.jpg"
             alt="Our certificates: GLOBALG.A.P., GLOBALG.A.P. GRASP, ICS, Sedex and BRCGS Food Safety"
           />
         </section>

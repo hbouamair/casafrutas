@@ -4,15 +4,6 @@ import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = { title: "About Us" };
 
-const CROPS = [
-  { src: "/images/brand/circle-0.png", alt: "Tomatoes" },
-  { src: "/images/brand/circle-crate.png", alt: "Tomatoes in CASA boxes" },
-  { src: "/images/brand/circle-loose.png", alt: "Loose tomatoes" },
-  { src: "/images/brand/circle-3.png", alt: "Capsicums" },
-  { src: "/images/brand/circle-4.png", alt: "Courgettes" },
-  { src: "/images/brand/circle-5.png", alt: "Onions" },
-];
-
 export default function AboutPage() {
   return (
     <SiteShell classic about>
@@ -69,17 +60,14 @@ export default function AboutPage() {
                 Today, we proudly serve more than 250 customers across the UK,
                 365 days a year.
               </p>
+              <img
+                className="about-crops"
+                src="/images/brand/about-crops.jpg"
+                alt="Tomatoes, capsicums, courgettes and onions"
+              />
             </div>
           </article>
         </div>
-
-        <ul className="about-crops">
-          {CROPS.map((crop) => (
-            <li key={crop.src}>
-              <img src={crop.src} alt={crop.alt} />
-            </li>
-          ))}
-        </ul>
 
         <ClassicEnd />
       </main>
