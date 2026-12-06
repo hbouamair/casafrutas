@@ -11,7 +11,7 @@ export default function GalleryPage() {
       <main id="main" className="about-page">
         <div className="about-banner">
           <img
-            src="/images/brand/services-banner.jpg"
+            src="/images/brand/services-banner.jpg?v=native"
             alt="Casa Frutas in the field, on the road, and in the warehouse"
           />
         </div>

@@ -14,7 +14,7 @@ export default function ContactPage() {
       <main id="main" className="about-page">
         <div className="about-banner">
           <img
-            src="/images/brand/contact-banner.jpg"
+            src="/images/brand/contact-banner.jpg?v=native"
             alt="CASA at New Spitalfields Market, Allen House, City of London"
           />
         </div>

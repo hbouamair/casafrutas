@@ -10,7 +10,7 @@ export default function AboutPage() {
       <main id="main" className="about-page">
         <div className="about-banner">
           <img
-            src="/images/brand/about-banner.jpg"
+            src="/images/brand/about-banner.jpg?v=native"
             alt="Welcome to CASA, the House of Quality"
           />
         </div>

@@ -8,7 +8,7 @@ export const CLASSIC_SIDE = [
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
-  { href: "/join-us", label: "Join Us" },
+  { href: "/join-us", label: "Join us" },
 ] as const;
 
 export function ClassicSide({ current }: { current: string }) {

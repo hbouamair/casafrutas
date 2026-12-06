@@ -10,7 +10,7 @@ export default function ProductsPage() {
       <main id="main" className="about-page">
         <div className="about-banner">
           <img
-            src="/images/brand/products-banner.jpg"
+            src="/images/brand/products-banner.jpg?v=native"
             alt="RELAX and CASA boxes of fresh produce"
           />
         </div>
