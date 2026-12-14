@@ -11,11 +11,6 @@ const BOARD = [
     src: "/images/brand/team-nebi.jpg",
   },
   {
-    name: "Mounir Aarab",
-    role: "Business sales executive",
-    src: "/images/brand/team-mounir.jpg",
-  },
-  {
     name: "Jose Rafael",
     role: "Logistics and distribution",
     src: "/images/brand/team-jose.jpg",
