@@ -789,7 +789,7 @@ img {
 }
 
 .about-story.team-story {
-  grid-template-columns: minmax(220px, 320px) minmax(0, 760px);
+  grid-template-columns: minmax(200px, 280px) minmax(0, 760px);
   gap: 32px;
 }
 
@@ -803,8 +803,9 @@ img {
 
 .team-board {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  justify-content: start;
+  gap: 28px;
   margin: 22px 0 0;
   padding: 0;
   list-style: none;

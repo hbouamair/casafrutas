@@ -8,7 +8,7 @@ const BOARD = [
   {
     name: "Nebi Inanmis",
     role: "Procurement and Marketing",
-    src: "/images/brand/team-nebi.jpg",
+    src: "/images/brand/team-nebi.jpg?v=2",
   },
   {
     name: "Jose Rafael",
